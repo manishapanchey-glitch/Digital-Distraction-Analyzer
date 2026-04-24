@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Productivity Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div id="login-page" class="login-shell">
+    <section class="login-panel">
+        <div class="login-copy">
+            <p class="eyebrow">Digital Productivity Analyzer</p>
+            <h1>Log In</h1>
+            <p class="section-copy">Track screen habits, study focus, and daily behavior in one calm workspace.</p>
+        </div>
+
+        <form id="login-form" class="login-form">
+            <label class="field">
+                <span>Name</span>
+                <input id="name-input" type="text" placeholder="Enter your name" required>
+            </label>
+            <label class="field">
+                <span>Age</span>
+                <input id="age-input" type="number" min="1" placeholder="Enter your age" required>
+            </label>
+            <label class="field">
+                <span>Email</span>
+                <input id="email-input" type="email" placeholder="Enter your email" required>
+            </label>
+            <button type="submit" class="primary-btn">Login</button>
+        </form>
+    </section>
+
+    <section class="preview-panel">
+        <div class="preview-stack">
+            <article class="preview-stat-card">
+                <p class="preview-label">Today's Productivity</p>
+                <div class="preview-stat-row">
+                    <h2>84%</h2>
+                    <span class="status-pill">Focused</span>
+                </div>
+                <p class="preview-note">Balanced screen time with strong study momentum.</p>
+            </article>
+
+            <article class="preview-chart-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="small-label">Preview Analytics</p>
+                        <h3>Weekly rhythm</h3>
+                    </div>
+                    <span class="mini-badge">7 days</span>
+                </div>
+                <div class="preview-bars" aria-hidden="true">
+                    <span style="height: 52%"></span>
+                    <span style="height: 74%"></span>
+                    <span style="height: 61%"></span>
+                    <span style="height: 88%"></span>
+                    <span style="height: 67%"></span>
+                    <span style="height: 92%"></span>
+                    <span style="height: 79%"></span>
+                </div>
+                <div class="preview-chart-footer">
+                    <span>Screen vs study trends</span>
+                    <span>Habit insights</span>
+                </div>
+            </article>
+        </div>
+    </section>
+</div>
+
+<div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+        <div class="brand-block">
+            <p class="eyebrow">digital distraction</p>
+            <h2>Analyzer</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+            <button class="nav-link active" data-page="home">Home</button>
+            <button class="nav-link" data-page="dashboard">Dashboard</button>
+            <button class="nav-link" data-page="weekly">Weekly Analysis</button>
+            <button class="nav-link" data-page="history">History</button>
+            <button class="nav-link" data-page="profile">Profile / Settings</button>
+            <button class="nav-link logout-link" data-action="logout">Logout</button>
+        </nav>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <div>
+                <p id="page-kicker" class="small-label">Overview</p>
+                <h1 id="page-title">Home</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="profile-chip">
+                    <div class="avatar" id="avatar-initials">U</div>
+                    <div>
+                        <p id="topbar-name" class="chip-name">User</p>
+                        <p class="chip-role">Focus tracker</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <section id="home" class="page active">
+                <div class="page-grid home-grid">
+                    <div class="home-flow">
+                        <article class="card input-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="small-label">Step 1</p>
+                                    <h3>Screen time entries</h3>
+                                </div>
+                            </div>
+
+                            <form id="screen-entry-form" class="entry-form">
+                                <label class="field">
+                                    <span>Select App</span>
+                                    <select id="app-select" required>
+                                        <option value="" selected>Select an app</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Reddit">Reddit</option>
+                        <option value="Twitter/X">Twitter/X</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Spotify">Spotify</option>
+                        <option value="Snapchat">Snapchat</option>
+                        <option value="google drive">google drive</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Google Docs">Google Docs</option>
+                        <option value="Chrome">Chrome</option>
+                        <option value="Netflix">Netflix</option>
+                        <option value="Zoom">Zoom</option>
+                        <option value="Other Social Media">Other Social Media</option>
+                                    </select>
+                                </label>
+
+                                <div class="slider-card">
+                                    <div class="slider-header">
+                                        <span>Time Spent</span>
+                                        <strong id="screen-slider-value">2.0h</strong>
+                                    </div>
+                                    <input id="screen-slider" class="time-slider" type="range" min="0" max="12" step="0.5" value="2">
+                                    <div class="slider-scale">
+                                        <span>0h</span>
+                                        <span>12h</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="primary-btn">Add App Entry</button>
+                                    <button type="button" id="save-entries-btn" class="secondary-btn">Save App Entries</button>
+                                </div>
+                            </form>
+                        </article>
+
+                        <article class="card study-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="small-label">Step 2</p>
+                                    <h3>Study hour time</h3>
+                                </div>
+                            </div>
+
+                            <div class="slider-card">
+                                <div class="slider-header">
+                                    <span>Study Hours</span>
+                                    <strong id="study-slider-value">1.0h</strong>
+                                </div>
+                                <input id="study-slider" class="time-slider study-range" type="range" min="0" max="12" step="0.5" value="1">
+                                <div class="slider-scale">
+                                    <span>0h</span>
+                                    <span>12h</span>
+                                </div>
+                            </div>
+
+                            <button type="button" id="analyze-day-btn" class="primary-btn full-width-btn">Analyze My Day</button>
+                        </article>
+                    </div>
+
+                    <article class="card recent-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">Today's Draft</p>
+                                <h3>Saved app entries</h3>
+                            </div>
+                            <span class="mini-badge">Build day</span>
+                        </div>
+                        <div id="draft-entries" class="stack-list"></div>
+
+                        <div class="divider"></div>
+
+                        <div class="card-heading compact-heading">
+                            <div>
+                                <p class="small-label">Ready Check</p>
+                                <h3>Daily summary</h3>
+                            </div>
+                        </div>
+                        <div id="draft-summary" class="stack-list"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="dashboard" class="page">
+                <div class="summary-grid">
+                    <article class="card metric-card">
+                        <p class="small-label">Total Screen Time</p>
+                        <h3 id="metric-screen">0h</h3>
+                    </article>
+                    <article class="card metric-card">
+                        <p class="small-label">Total Study Time</p>
+                        <h3 id="metric-study">0h</h3>
+                    </article>
+                    <article class="card metric-card">
+                        <p class="small-label">Productivity Score</p>
+                        <h3 id="metric-productivity">0%</h3>
+                    </article>
+                    <article class="card metric-card">
+                        <p class="small-label">Distraction Score</p>
+                        <h3 id="metric-distraction">0%</h3>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-column">
+                        <article class="card chart-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="small-label">Performance Chart</p>
+                                    <h3>Screen time vs study time</h3>
+                                </div>
+                            </div>
+                            <div class="chart-shell">
+                                <canvas id="comparison-chart-canvas" aria-label="Dashboard performance chart"></canvas>
+                                <div id="comparison-chart-empty" class="empty-state hidden">Analyze a day to generate your dashboard chart.</div>
+                            </div>
+                        </article>
+
+                        <article class="card ring-card">
+                            <div class="card-heading">
+                                <div>
+                                    <p class="small-label">Focus Ring</p>
+                                    <h3>Productivity ring</h3>
+                                </div>
+                            </div>
+                            <div class="ring-layout">
+                                <div id="productivity-ring" class="productivity-ring">
+                                    <div class="ring-center">
+                                        <strong id="ring-score">0%</strong>
+                                        <span>focus score</span>
+                                    </div>
+                                </div>
+                                <div id="ring-summary" class="stack-list"></div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article class="card list-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">Usage Ranking</p>
+                                <h3>Top 5 most used apps</h3>
+                            </div>
+                        </div>
+                        <div id="top-apps" class="stack-list"></div>
+                    </article>
+
+                    <article class="card insights-dashboard-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">Insight Section</p>
+                                <h3>Smart suggestions</h3>
+                            </div>
+                        </div>
+                        <div id="dashboard-insights" class="insight-list"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="weekly" class="page">
+                <div class="page-grid weekly-grid">
+                    <article class="card weekly-chart-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">7-Day Trend</p>
+                                <h3>Weekly analysis</h3>
+                            </div>
+                        </div>
+                        <div class="chart-shell weekly-chart-shell">
+                            <canvas id="weekly-chart-canvas" aria-label="Weekly analysis chart"></canvas>
+                            <div id="weekly-chart-empty" class="empty-state hidden">Analyze at least one day to unlock weekly charts.</div>
+                        </div>
+                    </article>
+
+                    <article class="card insights-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">Trend Insights</p>
+                                <h3>Behavior analysis</h3>
+                            </div>
+                        </div>
+                        <div id="weekly-insights" class="insight-list"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="history" class="page">
+                <article class="card history-card">
+                    <div class="card-heading">
+                        <div>
+                            <p class="small-label">Stored Activity</p>
+                            <h3>History</h3>
+                        </div>
+                    </div>
+                    <div id="history-list" class="history-list"></div>
+                </article>
+            </section>
+
+            <section id="profile" class="page">
+                <div class="page-grid profile-grid">
+                    <article class="card profile-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">User Profile</p>
+                                <h3>Profile / Settings</h3>
+                            </div>
+                        </div>
+                        <div class="profile-info">
+                            <div class="info-row">
+                                <span>Name</span>
+                                <strong id="profile-name">User</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Age</span>
+                                <strong id="profile-age">--</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>Email</span>
+                                <strong id="profile-email">--</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card preferences-card">
+                        <div class="card-heading">
+                            <div>
+                                <p class="small-label">Future Features</p>
+                                <h3>Preferences</h3>
+                            </div>
+                        </div>
+                        <div class="stack-list">
+                            <div class="list-item muted-item">
+                                <strong>Editable profile fields</strong>
+                                <span>Update personal details directly from settings.</span>
+                            </div>
+                            <div class="list-item muted-item">
+                                <strong>Reminder preferences</strong>
+                                <span>Choose focus prompts and healthy break intervals.</span>
+                            </div>
+                            <div class="list-item muted-item">
+                                <strong>Notification controls</strong>
+                                <span>Fine-tune trend alerts and weekly summaries.</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
